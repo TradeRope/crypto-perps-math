@@ -161,3 +161,73 @@ export declare function fetchHyperliquidWalletAudit(
   rawAddress: string,
   options?: { windowDays?: number; fetchImpl?: typeof fetch; apiUrl?: string },
 ): Promise<Record<string, unknown>>;
+
+export declare function futuresPnlAndTargetRoi(params: {
+  side: TradeSide;
+  entryPrice: number;
+  exitPrice: number;
+  qty: number;
+  leverage: number;
+  entryFeeRate?: number;
+  exitFeeRate?: number;
+  targetRoiPct?: number | null;
+}): {
+  openNotional: number;
+  initialMargin: number;
+  grossPnl: number;
+  totalFees: number;
+  netPnl: number;
+  marginRoiPct: number;
+  targetExitPrice: number | null;
+};
+
+export declare function averageEntryAndScaleIn(
+  entries: ReadonlyArray<{ price: number; qty: number }>,
+  options?: { side?: TradeSide; roundTripFeeRate?: number },
+): {
+  trancheCount: number;
+  totalQty: number;
+  totalNotional: number;
+  avgEntryPrice: number;
+  breakevenExitPrice: number;
+};
+
+export declare function riskRewardProfile(params: {
+  side: TradeSide;
+  entryPrice: number;
+  stopPrice: number;
+  targetPrice: number;
+  roundTripFeeRate?: number;
+}): {
+  riskPct: number;
+  rewardPct: number;
+  grossR: number;
+  netR: number;
+  requiredWinRatePct: number;
+};
+
+export declare function diagnoseTradeJournal(
+  trades: ReadonlyArray<{
+    openTimeMs?: number;
+    closeTimeMs?: number;
+    grossPnl: number;
+    fee?: number;
+    funding?: number;
+  }>,
+  options?: { revengeWindowMinutes?: number },
+): {
+  tradeCount: number;
+  grossPnl: number | null;
+  totalFees: number | null;
+  netFunding: number | null;
+  netPnl: number | null;
+  frictionDragPctOfGross: number | null;
+  revengeTradeCount: number;
+  revengeTradeNetPnl: number;
+  avgWinHoldMinutes: number | null;
+  avgLossHoldMinutes: number | null;
+  loserHoldToWinnerHoldRatio: number | null;
+};
+
+export declare const JOURNAL_CSV_HEADERS: readonly string[];
+export declare function generateJournalCsvTemplate(): string;

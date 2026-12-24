@@ -1,32 +1,35 @@
-# crypto-perps-math — Crypto Perpetual Futures Quantitative Math & Hyperliquid Audit Toolkit
+# crypto-perps-math — Crypto Perpetual Futures Math, Trade Review & Hyperliquid Audit Toolkit
 
 [![CI](https://github.com/TradeRope/crypto-perps-math/actions/workflows/ci.yml/badge.svg)](https://github.com/TradeRope/crypto-perps-math/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Node >= 18](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](./package.json)
 
-Zero-dependency JavaScript/ESM & TypeScript toolkit for **crypto perpetual futures** across **Hyperliquid, Binance Futures, Bybit, and OKX** — maintained by [TradeRope](https://traderope.com).
+Zero-dependency JavaScript/ESM & TypeScript toolkit for **crypto perpetual futures** across **Binance Futures, Bybit, OKX, and Hyperliquid** — maintained by [TradeRope](https://traderope.com).
 
 Includes:
-- **Multi-Position Cross-Margin & Tiered MMR Liquidation Engine** (`BINANCE_BTC_TIERS`, `BYBIT_BTC_TIERS`, `HYPERLIQUID_DEFAULT_TIERS`, cumulative maintenance deduction `cum`, and `-5% / -10% / -20%` portfolio shock simulator)
-- **Perpetual Funding Rate Drag & Settlement Aggregator** (`1h` Hyperliquid & `8h` Binance/Bybit/OKX funding intervals)
-- **Risk-Based Position Sizing, Fee-Adjusted Breakeven Win Rate & Kelly Criterion** (full / half / quarter Kelly)
+- **Multi-Position Cross-Margin & Tiered MMR Liquidation Engine** (`BINANCE_BTC_TIERS`, `BYBIT_BTC_TIERS`, `HYPERLIQUID_DEFAULT_TIERS`, cumulative maintenance deduction `cum`, and `-5% / -10% / -20%` shock simulator)
+- **Trade Review & Behavioral Habit Leak Diagnostics** (`diagnoseTradeJournal`: fee + funding drag %, revenge re-entry detector, winner vs loser hold-time asymmetry, plus 15-column CSV journal template generator)
+- **Full Perpetual Calculator Suite** (`futuresPnlAndTargetRoi`, `averageEntryAndScaleIn`, `riskRewardProfile`, `fundingDragUsd`, `positionSizeFromRisk`, `feeAdjustedBreakevenWinRatePct`, `kellyCriterion`)
 - **Quantitative Roundtrip Trade Analytics** (**Sharpe Ratio**, **Sortino Ratio**, **Max Drawdown**, **Profit Factor**, **Expectancy**, and **Risk of Ruin**)
 - **Read-Only Hyperliquid On-Chain Wallet & Vault Audit Client + CLI** (automatic parent-to-child strategy vault resolution for HLP and 2,000-fill funding window alignment)
 
 ---
 
-## Free No-Login Web Calculators (Live)
+## All 9 Free No-Login Web Calculators (Live)
 
-Need an interactive browser UI or visual liquidation radar with zero signup?
+Need an interactive browser UI or visual liquidation radar with zero signup? Every formula in this repo has a free live web tool on TradeRope:
 
 | Tool | What it calculates | Free Web Link |
 | :--- | :--- | :--- |
 | **Hyperliquid Liquidation Calculator & Wallet Audit** | Live `0x` wallet equity, open position liquidation distance radar, shock stress test (`-5% / -10% / -20%`), and realized fee + 1h funding drag (100% read-only) | [Open Hyperliquid Calculator](https://traderope.com/tools/hyperliquid-wallet-audit) |
-| **Crypto Position Size Calculator** | Risk-based contract quantity & notional size with maker/taker round-trip fees factored into stop distance | [Open Position Size Calculator](https://traderope.com/tools/position-size) |
-| **Crypto Liquidation Price Calculator** | Isolated & cross liquidation price across 1x–100x leverage and maintenance margin tiers | [Open Liquidation Calculator](https://traderope.com/tools/liquidation) |
-| **Binance / Bybit / OKX Funding Fee Calculator** | 8-hour & 4-hour perpetual funding rate drag, cumulative holding cost, and annualized funding yield | [Open Funding Fee Calculator](https://traderope.com/tools/funding-fee) |
 | **Crypto Trading Journal Template (.xlsx)** | Free 15-column Excel & CSV trading journal pre-built for perpetual futures fees and funding | [Download Free .xlsx Template](https://traderope.com/tools/trading-journal-template) |
-| **All 9 Free Futures Tools** | Complete suite of no-login perpetual futures calculators | [Browse All 9 Tools](https://traderope.com/tools) |
+| **Crypto Liquidation Price Calculator** | Isolated & cross liquidation price across 1x–100x leverage and maintenance margin tiers | [Open Liquidation Calculator](https://traderope.com/tools/liquidation-calculator) |
+| **Crypto Position Size Calculator** | Risk-based contract quantity & notional size with maker/taker round-trip fees factored into stop distance | [Open Position Size Calculator](https://traderope.com/tools/position-size) |
+| **Crypto Futures PnL & ROI Calculator** | Gross PnL, round-trip maker/taker fees, net profit, margin ROI%, and target ROI exit price solver | [Open PnL & ROI Calculator](https://traderope.com/tools/pnl-calculator) |
+| **Binance / Bybit / OKX Funding Rate Calculator** | 8-hour & 4-hour perpetual funding rate drag, cumulative holding cost, and annualized funding yield | [Open Funding Rate Calculator](https://traderope.com/tools/funding-rate) |
+| **Risk-to-Reward & Breakeven Win Rate** | Net R-multiple after fees and minimum required win rate to break even | [Open Risk-Reward Calculator](https://traderope.com/tools/risk-reward) |
+| **Average Entry / Scale-In (DCA) Calculator** | Multi-tranche weighted average entry price and fee-adjusted breakeven exit | [Open Average Entry Calculator](https://traderope.com/tools/average-entry) |
+| **Risk of Ruin & Drawdown Simulator** | Probability of account ruin by win rate, payoff ratio, and risk per trade | [Open Risk of Ruin Calculator](https://traderope.com/tools/risk-of-ruin) |
 
 ---
 
@@ -43,7 +46,45 @@ Need an interactive browser UI or visual liquidation radar with zero signup?
 
 ## Quick Start & Code Examples
 
-### 1. Multi-Position Cross-Margin & Tiered MMR Liquidation
+### 1. Trade Review & Behavioral Habit Leak Diagnostics (Binance / Bybit / OKX)
+
+```js
+import {
+  diagnoseTradeJournal,
+  futuresPnlAndTargetRoi,
+  averageEntryAndScaleIn,
+  generateJournalCsvTemplate,
+} from "./src/index.mjs";
+
+// Detect fee+funding bleed, revenge re-entries (<15m after a loss), and holding losers longer than winners:
+const report = diagnoseTradeJournal([
+  { openTimeMs: 1798000000000, closeTimeMs: 1798001800000, grossPnl: 200, fee: 10, funding: -5 },
+  { openTimeMs: 1798003600000, closeTimeMs: 1798014400000, grossPnl: -150, fee: 12, funding: -8 },
+  { openTimeMs: 1798014700000, closeTimeMs: 1798018300000, grossPnl: -80, fee: 10, funding: 0 },
+]);
+// -> { revengeTradeCount: 1, revengeTradeNetPnl: -90, loserHoldToWinnerHoldRatio: 4, ... }
+
+// Solve exact target exit price for +50% net margin ROI after fees:
+const pnl = futuresPnlAndTargetRoi({
+  side: "long",
+  entryPrice: 100_000,
+  exitPrice: 102_000,
+  qty: 1,
+  leverage: 10,
+  targetRoiPct: 50,
+});
+
+// Multi-tranche DCA weighted average entry & breakeven exit:
+const dca = averageEntryAndScaleIn([
+  { price: 100_000, qty: 1 },
+  { price: 94_000, qty: 2 },
+]);
+
+// Generate a clean 15-column perpetual futures CSV journal template:
+const csv = generateJournalCsvTemplate();
+```
+
+### 2. Multi-Position Cross-Margin & Tiered MMR Liquidation
 
 ```js
 import {
@@ -53,7 +94,6 @@ import {
   simulateMarketShock,
 } from "./src/index.mjs";
 
-// Tiered isolated liquidation ($3M BTC whale long on Hyperliquid, 2.5% MMR bracket)
 const whaleLiq = tieredIsolatedLiquidationPrice({
   side: "long",
   entryPrice: 100_000,
@@ -62,7 +102,6 @@ const whaleLiq = tieredIsolatedLiquidationPrice({
   tiers: HYPERLIQUID_DEFAULT_TIERS,
 });
 
-// Multi-position shared cross-margin liquidation solver
 const crossBtcLiq = crossPortfolioLiquidationPrice({
   walletBalanceUsd: 25_000,
   targetCoin: "BTC",
@@ -72,15 +111,13 @@ const crossBtcLiq = crossPortfolioLiquidationPrice({
   ],
 });
 
-// Portfolio adverse shock stress test (-10% move)
 const shock = simulateMarketShock(
   [{ coin: "BTC", side: "long", size: 1, markPrice: 100_000, liquidationPrice: 92_000 }],
   10,
 );
-// -> { adverseShockPct: 10, liquidatedCount: 1, additionalLossUsd: 10000, impactedCoins: ["BTC"] }
 ```
 
-### 2. Quantitative Performance & Kelly Sizing
+### 3. Quantitative Performance & Kelly Sizing
 
 ```js
 import {
@@ -92,18 +129,14 @@ import {
 const perf = summarizeTradeRoundtrips([240, -110, 310, -140, 290, -95], {
   startingEquityUsd: 10_000,
 });
-// -> { winRatePct: 50, profitFactor: 2.43, maxDrawdownPct: 1.37, sharpeRatio, sortinoRatio, ... }
 
 const kelly = kellyCriterion({ winRate: 0.55, payoffRatio: 1.5 });
-// -> { hasPositiveEdge: true, fullKellyPct: 25, halfKellyPct: 12.5, quarterKellyPct: 6.25 }
-
 const ruinPct = estimateRiskOfRuinPct({ winRate: 0.55, payoffRatio: 1.5, riskPctPerTrade: 1.5 });
 ```
 
-### 3. Live Read-Only Hyperliquid Wallet / HLP Vault CLI Audit
+### 4. Live Read-Only Hyperliquid Wallet / HLP Vault CLI Audit
 
 ```bash
-# Automatically resolves custody-only parent vaults (like HLP) to active child strategy vaults:
 node bin/hl-audit.mjs 0xdfc24b077bc1425ad1dea75bcb6f8158e10df303
 ```
 

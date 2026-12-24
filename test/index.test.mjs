@@ -204,3 +204,57 @@ test("8. Hyperliquid client: address validation, parent-vault fallback & 2000-fi
   assert.equal(fundingStartSeen[0], 1_798_000_000_000);
   assert.equal(audit.shockTests.shock10Pct.liquidatedCount, 1);
 });
+
+import {
+  futuresPnlAndTargetRoi,
+  averageEntryAndScaleIn,
+  riskRewardProfile,
+  diagnoseTradeJournal,
+  generateJournalCsvTemplate,
+} from "../src/index.mjs";
+
+test("9. futuresPnlAndTargetRoi, averageEntryAndScaleIn & riskRewardProfile", () => {
+  const pnl = futuresPnlAndTargetRoi({
+    side: "long",
+    entryPrice: 100_000,
+    exitPrice: 102_000,
+    qty: 1,
+    leverage: 10,
+    targetRoiPct: 50,
+  });
+  assert.equal(pnl.grossPnl, 2_000);
+  assert.ok(pnl.netPnl > 1_890 && pnl.netPnl < 1_900);
+  assert.ok(pnl.targetExitPrice > 105_000);
+
+  const dca = averageEntryAndScaleIn(
+    [
+      { price: 100_000, qty: 1 },
+      { price: 94_000, qty: 2 },
+    ],
+    { side: "long", roundTripFeeRate: 0.001 },
+  );
+  assert.equal(dca.avgEntryPrice, 96_000);
+  assert.equal(Number(dca.breakevenExitPrice.toFixed(2)), 96_096);
+
+  const rr = riskRewardProfile({ side: "long", entryPrice: 100, stopPrice: 98, targetPrice: 106, roundTripFeeRate: 0.001 });
+  assert.equal(rr.grossR, 3);
+  assert.ok(rr.netR < 3 && rr.netR > 2.8);
+});
+
+test("10. diagnoseTradeJournal (revenge re-entry, hold-time asymmetry, fee+funding drag) & CSV template", () => {
+  const t0 = 1_798_000_000_000;
+  const diag = diagnoseTradeJournal([
+    { openTimeMs: t0, closeTimeMs: t0 + 30 * 60_000, grossPnl: 200, fee: 10, funding: -5 }, // +185, 30m hold
+    { openTimeMs: t0 + 60 * 60_000, closeTimeMs: t0 + 240 * 60_000, grossPnl: -150, fee: 12, funding: -8 }, // -170, 180m hold
+    { openTimeMs: t0 + 245 * 60_000, closeTimeMs: t0 + 305 * 60_000, grossPnl: -80, fee: 10, funding: 0 }, // revenge 5m after loss!
+  ]);
+  assert.equal(diag.tradeCount, 3);
+  assert.equal(diag.revengeTradeCount, 1);
+  assert.equal(diag.revengeTradeNetPnl, -90);
+  assert.equal(diag.avgWinHoldMinutes, 30);
+  assert.equal(diag.avgLossHoldMinutes, 120);
+  assert.equal(diag.loserHoldToWinnerHoldRatio, 4);
+
+  const csv = generateJournalCsvTemplate();
+  assert.ok(csv.startsWith("TradeID,Exchange,Symbol,Side,MarginMode"));
+});

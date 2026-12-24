@@ -25,6 +25,15 @@ export {
 } from "./analytics.mjs";
 
 export {
+  futuresPnlAndTargetRoi,
+  averageEntryAndScaleIn,
+  riskRewardProfile,
+  diagnoseTradeJournal,
+  JOURNAL_CSV_HEADERS,
+  generateJournalCsvTemplate,
+} from "./review.mjs";
+
+export {
   HYPERLIQUID_INFO_URL,
   HYPERLIQUID_ADDRESS_RE,
   normalizeHyperliquidAddress,
