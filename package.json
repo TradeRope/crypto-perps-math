@@ -1,0 +1,30 @@
+{
+  "name": "@traderope/crypto-perps-math",
+  "version": "1.0.0",
+  "description": "Zero-dependency math library for crypto perpetual futures: Hyperliquid/Binance/Bybit liquidation price, 8h/1h funding rate drag, position sizing, and fee-adjusted breakeven win rate.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "crypto",
+    "perpetual-futures",
+    "hyperliquid",
+    "liquidation-calculator",
+    "funding-rate",
+    "binance-futures",
+    "bybit",
+    "position-sizing",
+    "trading-journal"
+  ],
+  "homepage": "https://traderope.com/tools",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TradeRope/crypto-perps-math.git"
+  },
+  "license": "MIT"
+}
