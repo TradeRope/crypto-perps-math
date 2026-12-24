@@ -1,11 +1,18 @@
 {
   "name": "@traderope/crypto-perps-math",
-  "version": "1.0.0",
-  "description": "Zero-dependency math library for crypto perpetual futures: Hyperliquid/Binance/Bybit liquidation price, 8h/1h funding rate drag, position sizing, and fee-adjusted breakeven win rate.",
+  "version": "1.1.0",
+  "description": "Zero-dependency quantitative math & Hyperliquid read-only audit toolkit for crypto perpetual futures: tiered & cross-margin liquidation, 1h/8h funding drag, Sharpe/Sortino/MaxDD/Kelly analytics, and position sizing.",
   "type": "module",
   "main": "./src/index.mjs",
+  "types": "./types/index.d.ts",
+  "bin": {
+    "hl-audit": "./bin/hl-audit.mjs"
+  },
   "exports": {
-    ".": "./src/index.mjs"
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.mjs"
+    }
   },
   "scripts": {
     "test": "node --test test/*.test.mjs"
@@ -15,9 +22,14 @@
     "perpetual-futures",
     "hyperliquid",
     "liquidation-calculator",
+    "cross-margin",
     "funding-rate",
     "binance-futures",
     "bybit",
+    "okx",
+    "quant",
+    "sharpe-ratio",
+    "kelly-criterion",
     "position-sizing",
     "trading-journal"
   ],
@@ -26,5 +38,8 @@
     "type": "git",
     "url": "https://github.com/TradeRope/crypto-perps-math.git"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
 }
