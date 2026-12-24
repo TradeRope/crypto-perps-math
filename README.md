@@ -1,14 +1,15 @@
-<p>
+<div align="center">
   <a href="https://traderope.com">
-    <img src="./assets/traderope-logo.svg" alt="TradeRope" height="32" />
+    <img src="./assets/traderope-logo.svg" alt="TradeRope" width="52" height="52" />
   </a>
-</p>
-
-# crypto-perps-math — Crypto Perpetual Futures Math, Trade Review & Hyperliquid Audit Toolkit
-
-[![CI](https://github.com/TradeRope/crypto-perps-math/actions/workflows/ci.yml/badge.svg)](https://github.com/TradeRope/crypto-perps-math/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Node >= 18](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](./package.json)
+  <h1>crypto-perps-math</h1>
+  <p><strong>Crypto Perpetual Futures Math, Trade Review &amp; Hyperliquid Audit Toolkit</strong></p>
+  <p>
+    <a href="https://github.com/TradeRope/crypto-perps-math/actions/workflows/ci.yml"><img src="https://github.com/TradeRope/crypto-perps-math/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+    <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
+    <a href="./package.json"><img src="https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg" alt="Node >= 18" /></a>
+  </p>
+</div>
 
 Zero-dependency JavaScript/ESM & TypeScript toolkit for **crypto perpetual futures** across **Binance Futures, Bybit, OKX, and Hyperliquid** — maintained by [TradeRope](https://traderope.com).
 
