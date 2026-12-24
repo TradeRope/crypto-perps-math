@@ -9,6 +9,7 @@
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
     <a href="./package.json"><img src="https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg" alt="Node >= 18" /></a>
   </p>
+  <p><strong>English</strong> · <a href="./README.ko.md">한국어</a> · <a href="./README.es.md">Español</a> · <a href="./README.pt.md">Português</a> · <a href="./README.zh-CN.md">简体中文</a></p>
 </div>
 
 Zero-dependency JavaScript/ESM & TypeScript toolkit for **crypto perpetual futures** across **Binance Futures, Bybit, OKX, and Hyperliquid** — maintained by [TradeRope](https://traderope.com).
