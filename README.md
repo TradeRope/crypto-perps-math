@@ -1,3 +1,9 @@
+<p>
+  <a href="https://traderope.com">
+    <img src="./assets/traderope-logo.svg" alt="TradeRope" height="32" />
+  </a>
+</p>
+
 # crypto-perps-math — Crypto Perpetual Futures Math, Trade Review & Hyperliquid Audit Toolkit
 
 [![CI](https://github.com/TradeRope/crypto-perps-math/actions/workflows/ci.yml/badge.svg)](https://github.com/TradeRope/crypto-perps-math/actions/workflows/ci.yml)
