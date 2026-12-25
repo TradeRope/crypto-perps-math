@@ -23,6 +23,14 @@ Librería JavaScript/TypeScript sin dependencias para **futuros perpetuos cripto
 | **Calculadora de Precio Promedio (DCA)** | Entrada promedio ponderada en múltiples tramos y punto de equilibrio | [Abrir Calculadora DCA](https://traderope.com/es/tools/average-entry) |
 | **Simulador de Riesgo de Ruina** | Probabilidad de ruina según win rate, ratio de pago y riesgo por operación | [Abrir Simulador de Ruina](https://traderope.com/es/tools/risk-of-ruin) |
 
+## Guías de Comparación (2026)
+
+- [Comparativa de 6 Diarios de Trading para Futuros Cripto (2026)](https://traderope.com/es/guides/crypto-futures-trading-journal-comparison)
+- [Bar Replay Ciego para Cripto: TradeRope vs FXReplay](https://traderope.com/es/guides/traderope-vs-fxreplay)
+- [Alternativa a TradingView Bar Replay sin Spoilers](https://traderope.com/es/guides/tradingview-bar-replay-alternative)
+- [Comparativa de Diario de Futuros Cripto: TradeRope vs TradeZella](https://traderope.com/es/guides/traderope-vs-tradezella)
+- [Comparativa de Diario de Futuros Cripto: TradeRope vs TraderSync](https://traderope.com/es/guides/traderope-vs-tradersync)
+
 ## Licencia
 
 MIT — [TradeRope](https://traderope.com/es) (diario automático de futuros cripto 100% solo lectura, replay a ciegas y backtesting sin código).
