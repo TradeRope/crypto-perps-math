@@ -23,6 +23,14 @@
 | **물타기·분할매수 평단가 계산기** | 다회 분할 진입 가중 평균 단가 및 수수료 포함 본절가 계산 | [평단가 계산기 열기](https://traderope.com/ko/tools/average-entry) |
 | **파산 확률(Risk of Ruin) 시뮬레이터** | 승률·손익비·1회 리스크 기반 계좌 파산 확률 계산 | [파산 확률 계산기 열기](https://traderope.com/ko/tools/risk-of-ruin) |
 
+## 심층 비교 가이드 (2026)
+
+- [코인 선물 매매일지 6종 비교 (2026 실전 기준)](https://traderope.com/ko/guides/crypto-futures-trading-journal-comparison)
+- [코인 블라인드 리플레이: TradeRope vs FXReplay](https://traderope.com/ko/guides/traderope-vs-fxreplay)
+- [트레이딩뷰 바 리플레이 대안: 스포일러 차단 블라인드 연습](https://traderope.com/ko/guides/tradingview-bar-replay-alternative)
+- [코인 선물 매매일지 비교: TradeRope vs TradeZella](https://traderope.com/ko/guides/traderope-vs-tradezella)
+- [코인 선물 매매일지 비교: TradeRope vs TraderSync](https://traderope.com/ko/guides/traderope-vs-tradersync)
+
 ## 주요 포함 모듈
 
 - **계층형 MMR & 교차 마진(Cross Margin) 다중 포지션 청산 엔진** (`src/liquidation.mjs`)
