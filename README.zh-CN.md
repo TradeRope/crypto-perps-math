@@ -23,6 +23,14 @@
 | **分批加仓均价计算器** | 多笔加仓加权均价与扣费回本价测算 | [打开均价计算器](https://traderope.com/zh/tools/average-entry) |
 | **破产风险（Risk of Ruin）模拟器** | 按胜率、盈亏比与单笔风险测算爆仓概率 | [打开破产风险模拟器](https://traderope.com/zh/tools/risk-of-ruin) |
 
+## 延伸阅读
+
+- [2026 加密货币合约交易日志横向深度对比（6 大平台实测）](https://traderope.com/zh/guides/crypto-futures-trading-journal-comparison)
+- [加密货币反剧透盲练：TradeRope vs FXReplay](https://traderope.com/zh/guides/traderope-vs-fxreplay)
+- [反剧透 K 线盲练回放（TradingView Bar Replay 替代方案）](https://traderope.com/zh/guides/tradingview-bar-replay-alternative)
+- [合约复盘工具对比：TradeRope vs TradeZella](https://traderope.com/zh/guides/traderope-vs-tradezella)
+- [合约复盘工具对比：TradeRope vs TraderSync](https://traderope.com/zh/guides/traderope-vs-tradersync)
+
 ## 开源协议
 
 MIT — [TradeRope](https://traderope.com/zh)（100% 只读非托管加密货币永续合约复盘、反剧透盲练与无代码回测平台）。
