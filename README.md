@@ -162,6 +162,8 @@ npm test
 - [Anti-Spoiler Crypto Bar Replay (TradingView Bar Replay Alternative)](https://traderope.com/guides/tradingview-bar-replay-alternative)
 - [Crypto Futures Journal Comparison: TradeRope vs TradeZella](https://traderope.com/guides/traderope-vs-tradezella)
 - [Crypto Futures Journal Comparison: TradeRope vs TraderSync](https://traderope.com/guides/traderope-vs-tradersync)
+- [Crypto Blind Bar Replay: TradeRope vs FXReplay](https://traderope.com/guides/traderope-vs-fxreplay)
+- [Crypto Futures Trading Journal Comparison (2026: 6-Platform Benchmark)](https://traderope.com/guides/crypto-futures-trading-journal-comparison)
 
 ## License
 
